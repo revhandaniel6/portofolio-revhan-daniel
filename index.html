@@ -203,6 +203,24 @@ body.loaded .hero h1 .ch{animation:chUp .95s cubic-bezier(.16,1,.3,1) forwards}
 .card-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:600;text-decoration:none;color:var(--cyan)}
 .card-link svg{transition:transform .3s}
 .card-link:hover svg{transform:translate(3px,-3px)}
+.sec-intro{color:var(--muted);max-width:68ch;margin:-24px 0 40px;font-size:1.02rem}
+.sec-intro strong{color:var(--ink)}
+.more-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:64px 0 26px}
+.more-head h3{font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.1}
+.more-head h3 .grad{background:linear-gradient(92deg,var(--violet-2),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.more-head p{color:var(--faint);font-size:.95rem}
+.projects-more{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1400px}
+.card-compact .thumb{height:126px;padding:16px}
+.card-compact .thumb .big{font-size:1.28rem}
+.card-compact .thumb .idx{font-size:2.1rem;top:6px;right:14px}
+.card-compact .thumb .badge{top:12px;left:12px;font-size:.66rem;padding:5px 10px}
+.card-compact .card-body{padding:20px 20px 22px}
+.card-compact .card-body h3{font-size:1.08rem}
+.card-compact .card-body p{font-size:.92rem;margin-bottom:14px}
+.card-compact .tags{margin-bottom:14px}
+.card-link.is-disabled{color:var(--faint);cursor:default}
+@media (max-width:900px){.projects-more{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.projects-more{grid-template-columns:1fr}.sec-intro{margin-top:-18px}.more-head{margin-top:48px}}
 
 /* ---------- pengalaman ---------- */
 .timeline{position:relative;max-width:820px;margin:0 auto;padding-left:44px}
@@ -418,7 +436,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <section id="proyek">
     <div class="wrap">
       <div class="sec-head reveal"><span class="sec-index">03</span><h2 class="sec-title">Proyek <span class="grad">Pilihan</span></h2><span class="sec-rule"></span></div>
-      <!-- EDIT DI SINI: kartu proyek (judul, deskripsi, tech stack, link) -->
+      <p class="sec-intro reveal">Total <strong>15 proyek</strong> yang sudah saya buat: 6 proyek unggulan di bawah ini, lalu 9 proyek lainnya — landing page konsep untuk bisnis lokal, game, komik, dan prototipe. Yang berlabel <strong>contoh desain</strong> adalah konsep buatan saya, bukan situs resmi bisnisnya.</p>
+      <!-- EDIT DI SINI: kartu proyek (judul, deskripsi, tech stack, link) — 6 unggulan, lalu 9 lainnya di grid "Semua Proyek Lainnya" -->
       <div class="projects" id="projectGrid">
         <article class="card reveal" data-tilt="7">
           <div class="thumb t1"><span class="badge">Prototipe / Tugas Akhir</span><span class="idx">01</span><span class="big">Website<br>SMKN 2 Guguak</span></div>
@@ -477,6 +496,102 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
             <p>Contoh desain (bukan situs resmi) untuk rental mobil di Payakumbuh: pilihan unit, keunggulan layanan, dan CTA WhatsApp.</p>
             <div class="tags"><span>UI Design</span><span>Landing Page</span></div>
             <a class="card-link" href="https://revhandaniel6.github.io/balvie-rentcar/" target="_blank" rel="noopener">Lihat konsepnya <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div><span class="glare" aria-hidden="true"></span>
+        </article>
+      </div>
+
+      <div class="more-head reveal">
+        <h3>Semua Proyek <span class="grad">Lainnya</span></h3>
+        <p>9 proyek tambahan — klik untuk membuka yang sudah punya link publik.</p>
+      </div>
+      <div class="projects-more" id="projectGridMore">
+        <article class="card card-compact reveal" data-tilt="5">
+          <div class="thumb t2"><span class="badge">Contoh Desain</span><span class="idx">07</span><span class="big">MAC x Payakumbuh<br>Skin Center</span></div>
+          <div class="card-body">
+            <h3>Konsep Landing Page Media Aesthetic Center</h3>
+            <p>Contoh desain (bukan situs resmi) untuk klinik kecantikan di Payakumbuh, dengan form antrean/booking lewat WhatsApp.</p>
+            <div class="tags"><span>Landing Page</span><span>WhatsApp CTA</span></div>
+            <a class="card-link" href="https://revhandaniel6.github.io/mac-payakumbuh/" target="_blank" rel="noopener">Lihat konsepnya <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div><span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <article class="card card-compact reveal" data-tilt="5">
+          <div class="thumb t4"><span class="badge">Contoh Desain</span><span class="idx">08</span><span class="big">Orau<br>Asthana</span></div>
+          <div class="card-body">
+            <h3>Konsep Landing Page Orau Asthana</h3>
+            <p>Contoh desain (bukan situs resmi) untuk homestay kabin kayu di Harau, lengkap dengan form reservasi.</p>
+            <div class="tags"><span>Landing Page</span><span>Reservasi</span></div>
+            <a class="card-link" href="https://revhandaniel6.github.io/orau-asthana/" target="_blank" rel="noopener">Lihat konsepnya <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div><span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <article class="card card-compact reveal" data-tilt="5">
+          <div class="thumb t3"><span class="badge">Contoh Desain</span><span class="idx">09</span><span class="big">Ngalau i<br>Payakumbuh</span></div>
+          <div class="card-body">
+            <h3>Konsep Landing Page Ngalau i Payakumbuh</h3>
+            <p>Contoh desain (bukan situs resmi) untuk venue acara dan pernikahan taman di Payakumbuh Selatan. Halamannya sudah ter-upload ke repo GitHub.</p>
+            <div class="tags"><span>Landing Page</span><span>Wedding Venue</span></div>
+            <a class="card-link" href="https://github.com/revhandaniel6/ngalau-i-payakumbuh" target="_blank" rel="noopener">Lihat repo GitHub <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div><span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <article class="card card-compact reveal" data-tilt="5">
+          <div class="thumb t1"><span class="badge">Contoh Desain</span><span class="idx">10</span><span class="big">De Cabin<br>Situjuah</span></div>
+          <div class="card-body">
+            <h3>Konsep Landing Page De Cabin Situjuah</h3>
+            <p>Contoh desain (bukan situs resmi) untuk vila/kabin syariah di Situjuah, dengan form reservasi yang menghitung jumlah malam.</p>
+            <div class="tags"><span>Landing Page</span><span>Form Reservasi</span></div>
+            <a class="card-link" href="https://revhandaniel6.github.io/de-cabin-situjuah/" target="_blank" rel="noopener">Lihat konsepnya <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div><span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <article class="card card-compact reveal" data-tilt="5">
+          <div class="thumb t6"><span class="badge">Contoh Desain</span><span class="idx">11</span><span class="big">Social Dental<br>Payakumbuh</span></div>
+          <div class="card-body">
+            <h3>Konsep Landing Page Social Dental Payakumbuh</h3>
+            <p>Contoh desain (bukan situs resmi) untuk klinik gigi: daftar layanan dan form janji temu.</p>
+            <div class="tags"><span>Landing Page</span><span>Klinik</span></div>
+            <a class="card-link" href="https://revhandaniel6.github.io/social-dental-payakumbuh/" target="_blank" rel="noopener">Lihat konsepnya <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div><span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <article class="card card-compact reveal" data-tilt="5">
+          <div class="thumb t5"><span class="badge">Contoh Desain</span><span class="idx">12</span><span class="big">Dalimo<br>Catering</span></div>
+          <div class="card-body">
+            <h3>Konsep Landing Page Dalimo Catering</h3>
+            <p>Contoh desain (bukan situs resmi) untuk katering acara Minang di Payakumbuh, dengan form pemesanan lewat WhatsApp.</p>
+            <div class="tags"><span>Landing Page</span><span>Katering</span></div>
+            <a class="card-link" href="https://revhandaniel6.github.io/dalimo-catering/" target="_blank" rel="noopener">Lihat konsepnya <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div><span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <article class="card card-compact reveal" data-tilt="5">
+          <div class="thumb t3"><span class="badge">Game Orisinal</span><span class="idx">13</span><span class="big">Arena<br>Legends</span></div>
+          <div class="card-body">
+            <h3>Arena Legends — Game MOBA 2v2</h3>
+            <p>Game MOBA orisinal dengan 4 hero (Aira, Sora, Bara, Kaito). Mode solo melawan AI dan 2 pemain dalam satu perangkat.</p>
+            <div class="tags"><span>Game</span><span>JavaScript</span></div>
+            <a class="card-link" href="https://muse.ai/s/game-moba-xrg6xxr4zxlcxvx0/79q7beJquQCVwQK3pmmLUhtObHBqlKl3czVNKOLzX7c" target="_blank" rel="noopener">Mainkan gamenya <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div><span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <article class="card card-compact reveal" data-tilt="5">
+          <div class="thumb t2"><span class="badge">Chapter 01 Selesai</span><span class="idx">14</span><span class="big">Satu Umpan<br>Terakhir</span></div>
+          <div class="card-body">
+            <h3>Komik “Satu Umpan Terakhir”</h3>
+            <p>Webtoon orisinal bertema sepak bola. Chapter 01 selesai: 15 panel + sampul, dengan gaya gambar tangan tinta dan cat air.</p>
+            <div class="tags"><span>Komik</span><span>Storytelling</span></div>
+            <span class="card-link is-disabled" aria-disabled="true">Belum ada link publik</span>
+          </div><span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <article class="card card-compact reveal" data-tilt="5">
+          <div class="thumb t6"><span class="badge">Prototipe</span><span class="idx">15</span><span class="big">Pendataan<br>Prospek Nasabah</span></div>
+          <div class="card-body">
+            <h3>Website Pendataan Prospek Nasabah</h3>
+            <p>Prototipe statis pendataan prospek pembukaan rekening online. Datanya tersimpan sementara dan reset saat halaman dimuat ulang.</p>
+            <div class="tags"><span>Prototipe</span><span>Form Data</span></div>
+            <a class="card-link" href="https://muse.ai/s/website-pendataan-prospek-nasabah-xyxq6xuxwm0mxlxca/h_wWEif9Dpa47wZT64z8FkS0hNXMOHljx0N6Tr7kSbE" target="_blank" rel="noopener">Lihat prototipenya <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
           </div><span class="glare" aria-hidden="true"></span>
         </article>
       </div>
