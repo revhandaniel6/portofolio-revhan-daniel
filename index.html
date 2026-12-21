@@ -23,7 +23,7 @@
   --bg:#0A0A0F; --panel:rgba(255,255,255,.045);
   --ink:#F4F2FF; --muted:#B9B4D6; --faint:#8B86AD;
   --violet:#7C3AED; --violet-2:#A78BFA; --cyan:#22D3EE;
-  --ruby:#E11D48; --ruby-2:#FF4D6D; --ruby-3:#9F1239; /* merah ruby: khusus kupu-kupu & burung di hero */
+  --ruby:#E11D48; --ruby-2:#FF4D6D; --ruby-3:#9F1239; /* merah ruby: aksen efek scroll */
   --line:rgba(167,139,250,.22); --line-soft:rgba(255,255,255,.09);
   --radius:22px; --nav-h:68px;
   --font-display:"Syne",system-ui,sans-serif;
@@ -303,24 +303,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 .swarm-replay svg{flex:none}
 
 
-/* ---------- kupu-kupu & burung merah ruby terbang di hero ----------
-   Gerakan sepenuhnya digerakkan JS (fisika + steering + noise di
-   initRubyFlock): sayap, banking, dan lintasannya tidak memakai
-   animasi CSS berulang agar ritmenya tidak konstan/kaku. */
-.ruby-flock{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;perspective:900px;animation:flockIn 1.4s ease both}
-@keyframes flockIn{from{opacity:0}to{opacity:1}}
-.ruby-creature{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity;
-  filter:drop-shadow(0 0 8px rgba(255,77,109,.75)) drop-shadow(0 0 22px rgba(225,29,72,.42))}
-.ruby-creature svg{display:block;width:100%;height:auto;overflow:visible}
-.ruby-creature .wing-l,.ruby-creature .wing-r{transform-box:view-box;transform-origin:32px 25px;will-change:transform}
-.ruby-creature .antennae{transform-box:view-box;transform-origin:32px 19px;will-change:transform}
-.ruby-creature .bird-wing{transform-box:view-box;transform-origin:33px 24px;will-change:transform}
-.ruby-creature .bird-wing-far{transform-box:view-box;transform-origin:35px 23px;will-change:transform}
-.ruby-creature .bird-tail{transform-box:view-box;transform-origin:18px 25px;will-change:transform}
-.ruby-spark{position:absolute;width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,#FFE4E6 0%,var(--ruby-2) 45%,rgba(225,29,72,0) 72%);
-  box-shadow:0 0 8px rgba(255,77,109,.9);will-change:transform,opacity}
-@media (prefers-reduced-motion:reduce){.ruby-flock{display:none!important}}
 /* ---------- efek merah ruby saat scroll ---------- */
 #scrollProgress{position:fixed;top:0;left:0;right:0;height:3px;z-index:180;pointer-events:none;
   transform:scaleX(0);transform-origin:0 50%;opacity:0;transition:opacity .4s;
@@ -333,14 +315,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 .ruby-mote{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0;
   background:radial-gradient(circle,#FFE4E6 0%,var(--ruby-2) 42%,rgba(225,29,72,0) 74%);
   box-shadow:0 0 9px rgba(255,77,109,.85);will-change:transform,opacity}
-#rubyCrossing{position:fixed;left:0;top:0;width:36px;z-index:90;pointer-events:none;opacity:0;
-  filter:drop-shadow(0 0 9px rgba(255,77,109,.8)) drop-shadow(0 0 22px rgba(225,29,72,.4));will-change:transform,opacity}
-#rubyCrossing svg{display:block;width:100%;height:auto;overflow:visible}
-#rubyCrossing .cross-wing-l,#rubyCrossing .cross-wing-r{transform-box:view-box;transform-origin:32px 25px}
-#rubyCrossing.flying .cross-wing-l{animation:crossFlapL .34s ease-in-out infinite}
-#rubyCrossing.flying .cross-wing-r{animation:crossFlapR .34s ease-in-out infinite}
-@keyframes crossFlapL{0%,100%{transform:scaleX(1) rotate(0deg)}38%{transform:scaleX(.3) rotate(-9deg)}62%{transform:scaleX(.72) rotate(-3deg)}}
-@keyframes crossFlapR{0%,100%{transform:scaleX(1) rotate(0deg)}38%{transform:scaleX(.3) rotate(9deg)}62%{transform:scaleX(.72) rotate(3deg)}}
 .card.ruby-pulse{animation:rubyCardPulse 1.7s ease-out}
 @keyframes rubyCardPulse{0%{box-shadow:0 0 0 rgba(225,29,72,0);border-color:var(--line-soft)}
   28%{box-shadow:0 0 38px rgba(225,29,72,.5),0 24px 60px rgba(0,0,0,.5);border-color:rgba(255,77,109,.7)}
@@ -349,7 +323,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 .sec-head.ruby-pulse .sec-rule{background:linear-gradient(90deg,var(--ruby-2),var(--line),transparent);
   box-shadow:0 0 16px rgba(255,77,109,.7)}
 .contact-head.ruby-pulse .huge{text-shadow:0 0 34px rgba(225,29,72,.45)}
-@media (prefers-reduced-motion:reduce){.ruby-ambient,#scrollProgress,#rubyCrossing{display:none!important}}
+@media (prefers-reduced-motion:reduce){.ruby-ambient,#scrollProgress{display:none!important}}
 
 
 /* thumbnail proyek: screenshot beranda asli tiap proyek */
@@ -420,7 +394,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <div class="blob blob-c" data-speed="0.06"></div>
 </div>
 <div class="ruby-ambient" id="rubyAmbient" aria-hidden="true"><div class="ruby-orb"></div></div>
-<div id="rubyCrossing" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 <!-- EDIT DI SINI: menu navigasi -->
@@ -451,7 +424,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <section class="hero" id="beranda">
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="hero-veil" aria-hidden="true"></div>
-    <div class="ruby-flock" id="rubyFlock" aria-hidden="true"></div>
     <div class="hero-inner">
       <span class="hero-badge" data-swarm="Badge"><span class="dot"></span>Payakumbuh, Sumatera Barat · Terbuka untuk kolaborasi</span>
       <h1 aria-label="Revhan Daniel">
@@ -975,408 +947,6 @@ if (proyekSec && "IntersectionObserver" in window){
   pio.observe(proyekSec);
 }
 
-/* ================================================================
-   KUPU-KUPU & BURUNG MERAH RUBY — terbang alami di hero.
-   Bukan animasi linear/sinus tetap: tiap makhluk punya kecepatan,
-   arah, dan mode terbang sendiri (fisika + steering + noise).
-   Kupu-kupu: kepakan cepat memberi daya angkat berdenyut sehingga
-   badannya naik-turun kecil (bobbing), lalu meluncur sayap terbuka
-   saat turun, kadang melayang sebentar sebelum melesat lagi.
-   Burung: beberapa kepakan kuat lalu meluncur sayap terentang,
-   jalur melengkung besar, banking saat berbelok, melambat di
-   tikungan. Warna merah ruby menyatu dengan ungu/cyan.
-   pointer-events none, jumlah dikurangi di HP, mati saat
-   prefers-reduced-motion.
-   ================================================================ */
-(function initRubyFlock(){
-  var flock = document.getElementById("rubyFlock");
-  if (!flock || reduced) { if (flock) flock.style.display = "none"; return; }
-  var hero = flock.parentElement;
-  flock.innerHTML =
-    '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
-    '<radialGradient id="rubyWing" cx="36%" cy="30%" r="82%">' +
-    '<stop offset="0%" stop-color="#FFE4E6"/><stop offset="20%" stop-color="#FF8FA3"/>' +
-    '<stop offset="46%" stop-color="#FF4D6D"/><stop offset="74%" stop-color="#E11D48"/>' +
-    '<stop offset="100%" stop-color="#9F1239"/></radialGradient>' +
-    '<radialGradient id="rubyWing2" cx="40%" cy="34%" r="85%">' +
-    '<stop offset="0%" stop-color="#FFD6DE"/><stop offset="34%" stop-color="#FB7185"/>' +
-    '<stop offset="68%" stop-color="#E11D48"/><stop offset="100%" stop-color="#7E1B4E"/></radialGradient>' +
-    '<linearGradient id="rubyBody" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0%" stop-color="#FDA4AF"/><stop offset="52%" stop-color="#BE123C"/>' +
-    '<stop offset="100%" stop-color="#881337"/></linearGradient></defs></svg>';
-
-  var BUTTERFLY =
-    '<svg viewBox="0 0 64 54" aria-hidden="true">' +
-    '<g class="antennae" fill="none" stroke="#FF8FA3" stroke-width="1.3" stroke-linecap="round">' +
-    '<path d="M31 17 C25 6 16 1.5 12.5 5"/><path d="M33 17 C39 6 48 1.5 51.5 5"/></g>' +
-    '<circle cx="12.2" cy="5" r="1.7" fill="#FF8FA3"/><circle cx="51.8" cy="5" r="1.7" fill="#FF8FA3"/>' +
-    '<g class="wing-l">' +
-    '<path d="M32 23 C25 3 7 -1.5 3.5 7 C.8 14.5 13 24 32 25.5 Z" fill="url(#rubyWing)" stroke="#FF8FA3" stroke-width=".7" stroke-opacity=".55"/>' +
-    '<path d="M32 27 C21 24.5 9.5 28 10.5 36.5 C11.3 43.5 19.5 45 24 41.5 L26.5 49 L29.5 40.5 C31.5 36.5 32 31.5 32 27 Z" fill="url(#rubyWing2)" stroke="#FF8FA3" stroke-width=".7" stroke-opacity=".45"/>' +
-    '<path d="M31 24 C24 15.5 15 9.5 7.5 8 M31 25.5 C22 22 13 19 6.5 15.5 M31.5 29 C24.5 30.5 17 33.5 13.5 38" fill="none" stroke="#FFE4E6" stroke-width=".75" stroke-opacity=".45" stroke-linecap="round"/>' +
-    '<circle cx="14" cy="12.5" r="2" fill="#FFE4E6" opacity=".85"/><circle cx="18.5" cy="34.5" r="1.5" fill="#FFE4E6" opacity=".75"/></g>' +
-    '<g class="wing-r">' +
-    '<path d="M32 23 C39 3 57 -1.5 60.5 7 C63.2 14.5 51 24 32 25.5 Z" fill="url(#rubyWing)" stroke="#FF8FA3" stroke-width=".7" stroke-opacity=".55"/>' +
-    '<path d="M32 27 C43 24.5 54.5 28 53.5 36.5 C52.7 43.5 44.5 45 40 41.5 L37.5 49 L34.5 40.5 C32.5 36.5 32 31.5 32 27 Z" fill="url(#rubyWing2)" stroke="#FF8FA3" stroke-width=".7" stroke-opacity=".45"/>' +
-    '<path d="M33 24 C40 15.5 49 9.5 56.5 8 M33 25.5 C42 22 51 19 57.5 15.5 M32.5 29 C39.5 30.5 47 33.5 50.5 38" fill="none" stroke="#FFE4E6" stroke-width=".75" stroke-opacity=".45" stroke-linecap="round"/>' +
-    '<circle cx="50" cy="12.5" r="2" fill="#FFE4E6" opacity=".85"/><circle cx="45.5" cy="34.5" r="1.5" fill="#FFE4E6" opacity=".75"/></g>' +
-    '<ellipse cx="32" cy="28" rx="2.9" ry="12" fill="url(#rubyBody)"/>' +
-    '<circle cx="32" cy="15" r="3.5" fill="url(#rubyBody)"/></svg>';
-  var BIRD =
-    '<svg viewBox="0 0 72 40" aria-hidden="true">' +
-    '<g class="bird-wing-far"><path d="M36 23 Q33 8 22 3.5 Q30 16 33.5 25 Z" fill="#9F1239" opacity=".6"/></g>' +
-    '<g class="bird-tail"><path d="M19 22 L2.5 15.5 L6.5 22.5 L1.5 28.5 L18.5 28 Z" fill="url(#rubyBody)" opacity=".95"/>' +
-    '<path d="M18 24 L5 21 M18 26.5 L5.5 26" stroke="#FF8FA3" stroke-width=".8" stroke-opacity=".55" stroke-linecap="round"/></g>' +
-    '<path d="M14 27 Q28 13.5 48 16.5 Q60 18.5 62 24 Q54 32 39 33 Q22 34 14 27 Z" fill="url(#rubyWing)"/>' +
-    '<ellipse cx="40" cy="29" rx="14" ry="3.8" fill="#FFE4E6" opacity=".4"/>' +
-    '<circle cx="56.5" cy="18" r="5.8" fill="url(#rubyWing)"/>' +
-    '<path d="M61.5 15.8 L70.5 19 L61.5 21.4 Z" fill="#FDA4AF"/>' +
-    '<circle cx="58.2" cy="16.8" r="1.25" fill="#2A0A12"/><circle cx="58.6" cy="16.4" r=".4" fill="#FFF1F2"/>' +
-    '<g class="bird-wing"><path d="M34 23 Q29.5 4.5 13 .5 Q23.5 16.5 31.5 27.5 Z" fill="url(#rubyWing2)" stroke="#FF8FA3" stroke-width=".6" stroke-opacity=".5"/>' +
-    '<path d="M32.5 24 Q27.5 12.5 18.5 6 M31.5 26 Q25 17.5 16.5 13.5" fill="none" stroke="#FFE4E6" stroke-width=".8" stroke-opacity=".5" stroke-linecap="round"/></g></svg>';
-
-  /* ---------- helper ---------- */
-  var TAU = Math.PI * 2;
-  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
-  function lerp(a, b, k){ return a + (b - a) * k; }
-  function rand(a, b){ return a + Math.random() * (b - a); }
-  function wrapAngle(a){ while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; }
-  /* noise halus bertumpuk: tidak pernah berulang persis seperti sinus tunggal */
-  function noise(t, seed){
-    return (Math.sin(t * .9 + seed) + .52 * Math.sin(t * 2.17 + seed * 1.73) +
-            .27 * Math.sin(t * 4.31 + seed * 2.91)) / 1.79;
-  }
-
-  var mobile = window.innerWidth < 640;
-  var W = hero.clientWidth || window.innerWidth;
-  var H = hero.clientHeight || window.innerHeight;
-  var lastW = W, lastH = H;
-
-  function makeEl(kind, size){
-    var el = document.createElement("div");
-    el.className = "ruby-creature";
-    el.style.width = size + "px";
-    el.innerHTML = kind === "bird" ? BIRD : BUTTERFLY;
-    flock.appendChild(el);
-    return el;
-  }
-
-  /* ---------- jejak partikel ruby (pool, tanpa churn DOM) ---------- */
-  var sparks = [];
-  for (var si = 0; si < 72; si++){
-    var se = document.createElement("div");
-    se.className = "ruby-spark";
-    se.style.opacity = "0";
-    flock.appendChild(se);
-    sparks.push({el: se, life: 0, max: 1, x: 0, y: 0, vx: 0, vy: 0, size: 1});
-  }
-  var sparkIdx = 0;
-  function spawnSpark(x, y, vx, vy, scale){
-    var s = sparks[sparkIdx]; sparkIdx = (sparkIdx + 1) % sparks.length;
-    s.x = x + rand(-3, 3); s.y = y + rand(-3, 3);
-    s.vx = vx + rand(-9, 9); s.vy = vy + rand(-6, 10);
-    s.max = s.life = rand(.65, 1.25);
-    s.size = scale * rand(.55, 1.15);
-    s.el.style.background = Math.random() < .22
-      ? "radial-gradient(circle,#FFF1F2 0%,#FF8FA3 45%,rgba(255,77,109,0) 72%)" : "";
-  }
-  function updateSparks(dt){
-    for (var i = 0; i < sparks.length; i++){
-      var s = sparks[i];
-      if (s.life <= 0) continue;
-      s.life -= dt;
-      if (s.life <= 0){ s.el.style.opacity = "0"; continue; }
-      var drag = Math.exp(-1.7 * dt);
-      s.vx *= drag; s.vy = s.vy * drag + 16 * dt; /* jatuh sangat pelan */
-      s.x += s.vx * dt; s.y += s.vy * dt;
-      var k = s.life / s.max;
-      s.el.style.opacity = (.85 * Math.pow(k, 1.4)).toFixed(3);
-      s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + s.y.toFixed(1) +
-        "px,0) scale(" + (s.size * (.35 + .65 * k)).toFixed(3) + ")";
-    }
-  }
-
-  /* ================= KUPU-KUPU ================= */
-  var butterflies = [];
-  var bflyCfg = [
-    {hx:.09, hy:.28, size:54, depth:1.02, freq:8.6},
-    {hx:.91, hy:.21, size:45, depth:.9,  freq:9.4},
-    {hx:.9, hy:.67, size:58, depth:1.1, freq:7.9},
-    {hx:.1, hy:.71, size:41, depth:.84, freq:10.1},
-    {hx:.5, hy:.1, size:34, depth:.68, freq:9.0}
-  ];
-  (mobile ? bflyCfg.slice(0, 3) : bflyCfg).forEach(function(cfg, i){
-    var size = mobile ? cfg.size * .82 : cfg.size;
-    var el = makeEl("butterfly", size);
-    var ang = rand(0, TAU);
-    butterflies.push({
-      el: el, size: size, cfg: cfg, seed: i * 17.31 + rand(0, 9),
-      wingL: el.querySelector(".wing-l"), wingR: el.querySelector(".wing-r"),
-      antennae: el.querySelector(".antennae"),
-      x: (mobile ? (cfg.hx < .5 ? .06 : cfg.hx > .5 ? .94 : .5) : cfg.hx) * W + rand(-18, 18), y: cfg.hy * H + rand(-20, 20),
-      vx: Math.cos(ang) * rand(35, 80), vy: Math.sin(ang) * rand(20, 55),
-      heading: ang, bank: 0, phase: rand(0, TAU), open: .7,
-      mode: "flutter", modeT: rand(.5, 1.6), sparkDist: 0, blurQ: -1
-    });
-  });
-
-  function setButterflyMode(c, mode){
-    c.mode = mode;
-    if (mode === "flutter"){
-      c.modeT = rand(.8, 2.1);
-      /* samakan fase kepakan dengan posisi sayap sekarang: tanpa lompatan */
-      var amp = .46;
-      c.phase = Math.asin(clamp((c.open - .56) / amp, -1, 1));
-    } else if (mode === "glide"){
-      c.modeT = rand(.45, 1.3);
-    } else {
-      c.modeT = rand(.7, 1.6);
-      var ampH = .34;
-      c.phase = Math.asin(clamp((c.open - .56) / ampH, -1, 1));
-    }
-  }
-
-  function updateButterfly(c, dt, t){
-    c.modeT -= dt;
-    if (c.modeT <= 0){
-      var r = Math.random();
-      if (c.mode === "flutter") setButterflyMode(c, r < .62 ? "glide" : (r < .84 ? "hover" : "flutter"));
-      else if (c.mode === "glide") setButterflyMode(c, r < .86 ? "flutter" : "hover");
-      else setButterflyMode(c, "flutter");
-    }
-
-    /* --- sayap: ritme berubah mengikuti mode & kecepatan naik --- */
-    var liftPulse = 0;
-    if (c.mode === "glide"){
-      /* sayap terbuka lebar, hanya bergetar tipis saat meluncur turun */
-      var glideOpen = .93 + .035 * Math.sin(t * 6.7 + c.seed);
-      c.open = lerp(c.open, glideOpen, Math.min(1, dt * 6));
-    } else {
-      var baseFreq = c.cfg.freq * (c.mode === "hover" ? .55 : 1);
-      var freq = baseFreq * (1 + .16 * noise(t * .8, c.seed + 3) +
-                             clamp(-c.vy, 0, 120) / 900); /* naik = kepak lebih cepat */
-      c.phase += dt * TAU * freq;
-      var amp = c.mode === "hover" ? .34 : .46;
-      c.open = clamp(.56 + amp * Math.sin(c.phase), .07, 1);
-      /* daya angkat hanya saat sayap menyapu turun (downstroke) */
-      var down = Math.max(0, Math.cos(c.phase));
-      liftPulse = Math.pow(down, 1.6);
-    }
-    var sx = .14 + .86 * c.open;
-    var fold = 1 - c.open;
-    c.wingL.style.transform = "scaleX(" + sx.toFixed(3) + ") rotate(" + (-fold * 10).toFixed(2) +
-      "deg) skewY(" + (fold * 7).toFixed(2) + "deg)";
-    c.wingR.style.transform = "scaleX(" + sx.toFixed(3) + ") rotate(" + (fold * 10).toFixed(2) +
-      "deg) skewY(" + (-fold * 7).toFixed(2) + "deg)";
-    c.antennae.style.transform = "rotate(" + (noise(t * 2.1, c.seed + 7) * 7 + c.bank * .18).toFixed(2) + "deg)";
-
-    /* --- gaya: wander noise + jangkar rumah + hindari teks tengah --- */
-    var wander = c.mode === "flutter" ? 330 : (c.mode === "glide" ? 130 : 95);
-    var ax = noise(t * .55, c.seed) * wander;
-    var ay = noise(t * .47, c.seed + 11) * wander * .8;
-    var homeFx = mobile ? (c.cfg.hx < .5 ? .06 : c.cfg.hx > .5 ? .94 : .5) : c.cfg.hx;
-    var homeX = (homeFx + .04 * noise(t * .1, c.seed + 21)) * W;
-    var homeY = (c.cfg.hy + .05 * noise(t * .09, c.seed + 31)) * H;
-    ax += clamp((homeX - c.x) * .55, -190, 190);
-    ay += clamp((homeY - c.y) * .7, -210, 210);
-    /* elips tengah hero (judul/tombol): dorong keluar dengan halus */
-    var ex = (c.x - W * .5) / (W * .4), ey = (c.y - H * .47) / (H * .36);
-    var ed = Math.sqrt(ex * ex + ey * ey);
-    if (ed < 1.22 && ed > .001){
-      var push = 840 * (1.22 - ed);
-      ax += (ex / ed) * push; ay += (ey / ed) * push;
-    }
-    /* tepi hero: belok balik, tidak keluar */
-    var m = 30;
-    if (c.x < m) ax += (m - c.x) * 15; else if (c.x > W - m) ax -= (c.x - (W - m)) * 15;
-    if (c.y < m) ay += (m - c.y) * 15; else if (c.y > H - m) ay -= (c.y - (H - m)) * 15;
-
-    /* gravitasi vs denyut daya angkat = bobbing khas kupu-kupu */
-    ay += c.mode === "glide" ? 305 : (c.mode === "hover" ? 155 : 238);
-    if (c.mode === "glide"){
-      var spd0 = Math.hypot(c.vx, c.vy);
-      ay -= Math.min(spd0 * 1.55, 268); /* sayap terbuka menahan turun */
-    } else {
-      ay -= liftPulse * (c.mode === "hover" ? 640 : 905);
-      /* dorongan maju searah hadap saat mengepak: melesat pendek */
-      ax += Math.cos(c.heading) * liftPulse * (c.mode === "hover" ? 60 : 275);
-      ay += Math.sin(c.heading) * liftPulse * (c.mode === "hover" ? 20 : 90);
-    }
-
-    c.vx += ax * dt; c.vy += ay * dt;
-    var dragK = c.mode === "flutter" ? .95 : (c.mode === "glide" ? .3 : 2.4);
-    var drag = Math.exp(-dragK * dt);
-    c.vx *= drag; c.vy *= drag;
-    var speed = Math.hypot(c.vx, c.vy);
-    var cap = c.mode === "flutter" ? 305 : (c.mode === "glide" ? 245 : 125);
-    if (speed > cap){ c.vx *= cap / speed; c.vy *= cap / speed; speed = cap; }
-    if (c.mode === "glide" && speed < 58 && speed > 1){
-      c.vx += Math.cos(c.heading) * 90 * dt; c.vy += Math.sin(c.heading) * 40 * dt;
-    }
-    c.x = clamp(c.x + c.vx * dt, 6, W - 6);
-    c.y = clamp(c.y + c.vy * dt, 6, H - 6);
-
-    /* arah hadap + banking mengikuti belokan */
-    if (speed > 32){
-      var diff = wrapAngle(Math.atan2(c.vy, c.vx) - c.heading);
-      c.heading += diff * Math.min(1, dt * 6.5);
-      c.bank = lerp(c.bank, clamp(diff * 58, -44, 44), Math.min(1, dt * 5));
-    } else {
-      c.bank = lerp(c.bank, noise(t * 1.3, c.seed + 5) * 12, Math.min(1, dt * 3));
-    }
-    var depth = c.cfg.depth + .13 * noise(t * .21, c.seed + 41);
-    var rot = clamp(wrapAngle(c.heading + Math.PI / 2) * 180 / Math.PI * .58, -54, 54) + c.bank * .35;
-    var rotY = clamp(c.vx * .13, -27, 27) + c.bank * .4;
-    var rotX = clamp(-c.vy * .1, -21, 21);
-    c.el.style.opacity = clamp(.42 + .58 * depth, .45, 1).toFixed(3);
-    var blur = depth < .78 ? Math.min(.8, (.78 - depth) * 3.2) : 0;
-    var blurQ = Math.round(blur * 10);
-    if (blurQ !== c.blurQ){
-      c.blurQ = blurQ;
-      c.el.style.filter = "drop-shadow(0 0 8px rgba(255,77,109,.75)) drop-shadow(0 0 22px rgba(225,29,72,.42))" +
-        (blur > .04 ? " blur(" + blur.toFixed(2) + "px)" : "");
-    }
-    c.el.style.transform = "translate3d(" + (c.x - c.size / 2).toFixed(1) + "px," +
-      (c.y - c.size * .41).toFixed(1) + "px,0) rotate(" + rot.toFixed(2) +
-      "deg) rotateY(" + rotY.toFixed(2) + "deg) rotateX(" + rotX.toFixed(2) +
-      "deg) scale(" + depth.toFixed(3) + ")";
-
-    c.sparkDist += speed * dt;
-    if (c.sparkDist > 27){
-      c.sparkDist = 0;
-      spawnSpark(c.x - c.vx * .04, c.y - c.vy * .04 + 4, -c.vx * .13, -c.vy * .1, depth);
-    }
-  }
-
-  /* ================= BURUNG ================= */
-  var birds = [];
-  var birdCfg = [
-    {size:60, depth:1.02, speed:178, y:.13},
-    {size:44, depth:.8,  speed:152, y:.86},
-    {size:50, depth:.92, speed:166, y:.8},
-    {size:35, depth:.62, speed:132, y:.15}
-  ];
-  function pickWaypoint(b){
-    /* tujuan di sisi seberang, ketinggian berganti-ganti: jalur melengkung besar */
-    var toRight = b.x < W * .5 ? Math.random() < .85 : Math.random() < .15;
-    b.tx = toRight ? W * rand(.72, .96) : W * rand(.04, .28);
-    var r = Math.random();
-    b.ty = r < .46 ? H * rand(.08, .17) : (r < .9 ? H * rand(.79, .9) : H * rand(.58, .66));
-  }
-  (mobile ? birdCfg.slice(0, 2) : birdCfg).forEach(function(cfg, i){
-    var size = mobile ? cfg.size * .84 : cfg.size;
-    var el = makeEl("bird", size);
-    var dir = i % 2 === 0 ? 1 : -1;
-    var b = {
-      el: el, size: size, cfg: cfg, seed: i * 23.7 + rand(0, 9),
-      wing: el.querySelector(".bird-wing"), wingFar: el.querySelector(".bird-wing-far"),
-      tail: el.querySelector(".bird-tail"),
-      x: W * rand(.15, .85), y: cfg.y * H + rand(-20, 20),
-      heading: dir > 0 ? rand(-.25, .25) : Math.PI + rand(-.25, .25),
-      speed: cfg.speed * rand(.8, 1), tx: 0, ty: 0,
-      mode: Math.random() < .5 ? "burst" : "glide", modeT: rand(.4, 1.4),
-      phase: rand(0, TAU), ampEnv: .6, facing: dir, sparkDist: 0
-    };
-    pickWaypoint(b);
-    birds.push(b);
-  });
-
-  function updateBird(b, dt, t){
-    b.modeT -= dt;
-    if (b.modeT <= 0){
-      if (b.mode === "burst"){ b.mode = "glide"; b.modeT = rand(.85, 2.35); }
-      else { b.mode = "burst"; b.modeT = rand(.65, 1.55); }
-    }
-    /* amplop kepakan: naik cepat saat burst, mereda halus ke pose meluncur */
-    var ampTarget = b.mode === "burst" ? 1 : 0;
-    b.ampEnv = lerp(b.ampEnv, ampTarget, Math.min(1, dt * (b.mode === "burst" ? 7 : 3.4)));
-    var freq = clamp(300 / b.size, 4.9, 7.1) * (1 + .1 * noise(t * .7, b.seed));
-    b.phase += dt * TAU * freq * (.3 + .7 * b.ampEnv);
-
-    /* steering ke waypoint dengan batas laju belok: lengkung mulus */
-    var dx = b.tx - b.x, dy = b.ty - b.y;
-    if (Math.hypot(dx, dy) < 95) pickWaypoint(b);
-    var desired = Math.atan2(dy, dx);
-    /* goyangan jalur sangat lebar agar tidak terasa rel lurus */
-    desired += noise(t * .32, b.seed + 13) * .16;
-    var diff = wrapAngle(desired - b.heading);
-    var maxTurn = clamp(47 / b.size, .74, 1.38);
-    var turn = clamp(diff, -maxTurn * dt, maxTurn * dt);
-    b.heading = wrapAngle(b.heading + turn);
-    var turnRate = dt > 0 ? turn / dt : 0;
-
-    /* melambat di tikungan, cepat saat lurus & mengepak */
-    var speedTarget = b.cfg.speed * (b.mode === "burst" ? 1.13 : .87) *
-      (1 - .38 * Math.min(1, Math.abs(turnRate) / maxTurn));
-    b.speed = lerp(b.speed, speedTarget, Math.min(1, dt * 1.7));
-    var vx = Math.cos(b.heading) * b.speed;
-    var vy = Math.sin(b.heading) * b.speed;
-    b.x = clamp(b.x + vx * dt, -b.size, W + b.size);
-    b.y = clamp(b.y + vy * dt, 8, H - 8);
-    if ((b.x <= -b.size + 2 && vx < 0) || (b.x >= W + b.size - 2 && vx > 0)) pickWaypoint(b);
-
-    /* hadap kiri/kanan berputar lewat skala: terasa berbalik 3D, bukan flip kaku */
-    if (Math.abs(Math.cos(b.heading)) > .16)
-      b.facing = lerp(b.facing, Math.cos(b.heading) > 0 ? 1 : -1, Math.min(1, dt * 2.7));
-    var facingScale = Math.sign(b.facing || 1) * Math.max(.17, Math.abs(b.facing));
-
-    var depth = b.cfg.depth + .055 * noise(t * .17, b.seed + 29);
-    /* badan naik saat mengepak, turun halus saat meluncur */
-    var bob = Math.sin(b.phase - 1.05) * 4.4 * b.ampEnv +
-              (b.mode === "glide" ? Math.sin(t * 1.15 + b.seed) * 2.2 : 0);
-    var pitch = clamp(Math.atan2(vy, Math.abs(vx)) * 180 / Math.PI, -33, 33) *
-                (vx < 0 ? -1 : 1) + Math.sin(b.phase - .7) * 3.4 * b.ampEnv;
-    var bankX = clamp(turnRate * 17, -25, 25);
-    b.el.style.opacity = clamp(.38 + .62 * depth, .42, 1).toFixed(3);
-    b.el.style.transform = "translate3d(" + (b.x - b.size / 2).toFixed(1) + "px," +
-      (b.y + bob - b.size * .28).toFixed(1) + "px,0) rotate(" + pitch.toFixed(2) +
-      "deg) rotateX(" + bankX.toFixed(2) + "deg) scale(" +
-      (facingScale * depth).toFixed(3) + "," + depth.toFixed(3) + ")";
-
-    /* sayap: kepakan berdenyut <-> terentang meluncur (dihedral + getar tipis) */
-    var glideWing = -11 + Math.sin(t * 2.05 + b.seed) * 3.2;
-    var wingAngle = lerp(glideWing, Math.sin(b.phase) * 43 - 5, b.ampEnv);
-    var farAngle = lerp(-7 + Math.sin(t * 1.8 + b.seed + 2) * 2.6,
-                        Math.sin(b.phase - .48) * 31 - 2, b.ampEnv);
-    b.wing.style.transform = "rotate(" + wingAngle.toFixed(2) + "deg)";
-    b.wingFar.style.transform = "rotate(" + farAngle.toFixed(2) + "deg)";
-    b.tail.style.transform = "rotate(" +
-      (Math.sin(b.phase - 1.45) * 6.5 * b.ampEnv + clamp(turnRate * 8, -12, 12)).toFixed(2) + "deg)";
-
-    b.sparkDist += b.speed * dt;
-    if (b.sparkDist > 52){
-      b.sparkDist = 0;
-      spawnSpark(b.x - vx * .05, b.y + bob - vy * .05 + 3, -vx * .1, -vy * .08, depth * .8);
-    }
-  }
-
-  /* ---------- loop utama ---------- */
-  var heroVisible = true;
-  if ("IntersectionObserver" in window){
-    new IntersectionObserver(function(en){ heroVisible = en[0].isIntersecting; }).observe(hero);
-  }
-  var last = performance.now(), t0 = last;
-  function frame(now){
-    requestAnimationFrame(frame);
-    var dt = Math.min((now - last) / 1000, .05);
-    last = now;
-    if (!heroVisible || document.hidden || dt <= 0) return;
-    W = hero.clientWidth || W; H = hero.clientHeight || H;
-    if ((W !== lastW || H !== lastH) && lastW > 0 && lastH > 0){
-      var kx = W / lastW, ky = H / lastH;
-      butterflies.forEach(function(c){ c.x *= kx; c.y *= ky; });
-      birds.forEach(function(b){ b.x *= kx; b.y *= ky; b.tx *= kx; b.ty *= ky; });
-    }
-    lastW = W; lastH = H;
-    var t = (now - t0) / 1000;
-    butterflies.forEach(function(c){ updateButterfly(c, dt, t); });
-    birds.forEach(function(b){ updateBird(b, dt, t); });
-    updateSparks(dt);
-  }
-  requestAnimationFrame(frame);
-})();
-
-
 
 /* ================================================================
    EFEK MERAH RUBY SAAT SCROLL — partikel melayang + glow parallax
@@ -1387,11 +957,9 @@ if (proyekSec && "IntersectionObserver" in window){
 (function initRubyScroll(){
   var ambient = document.getElementById("rubyAmbient");
   var progressBar = document.getElementById("scrollProgress");
-  var crossing = document.getElementById("rubyCrossing");
   if (!ambient || reduced){
     if (ambient) ambient.style.display = "none";
     if (progressBar) progressBar.style.display = "none";
-    if (crossing) crossing.style.display = "none";
     return;
   }
   var orb = ambient.querySelector(".ruby-orb");
@@ -1411,48 +979,8 @@ if (proyekSec && "IntersectionObserver" in window){
       base: .25 + Math.random() * .55
     });
   }
-  if (crossing){
-    crossing.innerHTML =
-      '<svg viewBox="0 0 64 52" aria-hidden="true">' +
-      '<g class="cross-wing-l"><path d="M32 23 C24 5 8 -.5 4.5 7.5 C1.5 15 11 24.5 32 26 Z" fill="#FF4D6D" opacity=".95"/>' +
-      '<path d="M32 27 C20 24 7 27.5 9 37.5 C11 47.5 26.5 43.5 32 33.5 Z" fill="#E11D48" opacity=".85"/>' +
-      '<circle cx="15" cy="13" r="2.5" fill="#FFE4E6" opacity=".9"/></g>' +
-      '<g class="cross-wing-r"><path d="M32 23 C40 5 56 -.5 59.5 7.5 C62.5 15 53 24.5 32 26 Z" fill="#FF4D6D" opacity=".95"/>' +
-      '<path d="M32 27 C44 24 57 27.5 55 37.5 C53 47.5 37.5 43.5 32 33.5 Z" fill="#E11D48" opacity=".85"/>' +
-      '<circle cx="49" cy="13" r="2.5" fill="#FFE4E6" opacity=".9"/></g>' +
-      '<ellipse cx="32" cy="27" rx="2.4" ry="10.5" fill="#9F1239"/>' +
-      '<circle cx="32" cy="15.5" r="3.1" fill="#9F1239"/></svg>';
-  }
 
   var lastY = window.scrollY || 0, scrollVel = 0, energy = 0, lastProgress = -1;
-  var lastCross = 0, crossDir = 1, crossAnim = null;
-  function flyCrossing(){
-    if (!crossing || crossAnim) return;
-    var now = performance.now();
-    if (now - lastCross < 6500) return;
-    lastCross = now;
-    crossDir = -crossDir;
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var yBase = vh * (0.16 + Math.random() * 0.2);
-    var pts = [];
-    for (var k = 0; k <= 6; k++){
-      var fx = k / 6;
-      var x = crossDir > 0 ? -70 + fx * (vw + 140) : vw + 70 - fx * (vw + 140);
-      var y = yBase + Math.sin(fx * Math.PI * 3.1) * 34 + (k % 2 ? -16 : 12);
-      var rot = crossDir > 0 ? 58 + Math.cos(fx * Math.PI * 3.1) * 26
-                             : -58 - Math.cos(fx * Math.PI * 3.1) * 26;
-      pts.push({
-        transform: "translate3d(" + x.toFixed(0) + "px," + y.toFixed(0) + "px,0) rotate(" + rot.toFixed(0) + "deg) scale(.82)",
-        opacity: k === 0 || k === 6 ? 0 : .85,
-        offset: fx
-      });
-    }
-    crossing.classList.add("flying");
-    crossAnim = crossing.animate(pts, {duration: 4600, easing: "cubic-bezier(.45,.05,.55,.95)"});
-    crossAnim.onfinish = crossAnim.oncancel = function(){
-      crossing.classList.remove("flying"); crossAnim = null;
-    };
-  }
 
   /* kilau merah sesaat di judul section + kartu pertama saat masuk viewport */
   var seen = {};
@@ -1479,7 +1007,6 @@ if (proyekSec && "IntersectionObserver" in window){
             }, 1900 + delay);
           })(cards[c], c * 160);
         }
-        if ((window.scrollY || 0) > window.innerHeight * .55) flyCrossing();
       });
     }, {threshold: .16});
     ["tentang", "skill", "proyek", "pengalaman", "kontak"].forEach(function(id){
