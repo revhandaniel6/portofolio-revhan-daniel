@@ -203,6 +203,27 @@ body.loaded .hero h1 .ch{animation:chUp .95s cubic-bezier(.16,1,.3,1) forwards}
 .skill-item .no{font-family:var(--font-display);font-weight:800;color:var(--cyan);font-size:.9rem;padding-top:2px}
 .skill-item b{font-family:var(--font-display);font-size:1.05rem;display:block}
 .skill-item p{color:var(--muted);font-size:.93rem}
+/* skill utama terhubung: klik untuk membuka isi, turun seperti pelangi */
+.skill-groups{position:relative;display:grid;gap:14px}
+.skill-groups::before{content:"";position:absolute;left:27px;top:24px;bottom:24px;width:3px;border-radius:3px;background:linear-gradient(180deg,#ff5f6d,#ffb347,#f9e04b,#4ade80,#22d3ee,#818cf8,#c084fc);opacity:.65}
+.skill-group{position:relative;margin-left:0}
+.skill-group::before{content:"";position:absolute;left:20px;top:26px;width:17px;height:17px;border-radius:50%;background:var(--bg,#0b0714);border:3px solid var(--cyan);z-index:2;transition:transform .3s,background .3s}
+.skill-group.open::before{transform:scale(1.25);background:var(--cyan)}
+.skill-main{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;margin-left:52px;width:calc(100% - 52px)}
+.skill-main .chev{margin-left:auto;font-size:1.2rem;color:var(--cyan);transition:transform .35s;padding-top:2px}
+.skill-group.open .skill-main .chev{transform:rotate(180deg)}
+.skill-group.open .skill-main{border-color:var(--line)}
+.skill-hint{color:var(--muted);font-size:.88rem;margin:0 0 2px 52px}
+.skill-subs{margin-left:52px;max-height:0;overflow:hidden;transition:max-height .55s ease}
+.skill-group.open .skill-subs{max-height:640px}
+.skill-rainbow{height:6px;border-radius:6px;margin:12px 2px 4px;background:linear-gradient(90deg,#ff5f6d,#ffb347,#f9e04b,#4ade80,#22d3ee,#818cf8,#c084fc)}
+.sub-item{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;margin-top:10px;border:1px solid var(--line-soft);border-left:5px solid var(--c);border-radius:14px;background:var(--panel);opacity:0;transform:translateY(-34px) scale(.96)}
+.sub-item b{font-family:var(--font-display);font-size:.98rem;display:block}
+.sub-item p{color:var(--muted);font-size:.9rem}
+.skill-group.open .sub-item{animation:rainbowDrop .55s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:var(--d)}
+@keyframes rainbowDrop{from{opacity:0;transform:translateY(-34px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.sub-item{opacity:1;transform:none}.skill-group.open .sub-item{animation:none}.skill-subs{transition:none}}
+
 
 /* ---------- proyek ---------- */
 .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;perspective:1400px}
@@ -544,25 +565,50 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <div class="skill-grid">
         <div class="cube-stage reveal">
           <!-- EDIT DI SINI: enam sisi kubus skill (seret untuk memutar) -->
-          <div class="cube" id="skillCube" role="img" aria-label="Kubus 3D berisi enam skill: Artikel SEO, Copywriting Promosi, Landing Page, HTML CSS JavaScript, Google Search Console, dan Google Sheets. Seret untuk memutar.">
+          <div class="cube" id="skillCube" role="img" aria-label="Kubus 3D berisi enam skill: Artikel SEO, Pengembangan Web, Copywriting Promosi, Laravel dan PHP, Landing Page, dan Google Ads. Seret untuk memutar.">
             <div class="face"><small>Skill 01</small><b>Artikel SEO</b></div>
-            <div class="face"><small>Skill 02</small><b>HTML · CSS · JavaScript</b></div>
+            <div class="face"><small>Skill 02</small><b>Pengembangan Web</b></div>
             <div class="face"><small>Skill 03</small><b>Copywriting Promosi</b></div>
-            <div class="face"><small>Skill 04</small><b>Google Sheets</b></div>
+            <div class="face"><small>Skill 04</small><b>Laravel · PHP · MySQL</b></div>
             <div class="face"><small>Skill 05</small><b>Landing Page</b></div>
-            <div class="face"><small>Skill 06</small><b>Google Search Console</b></div>
+            <div class="face"><small>Skill 06</small><b>Google Ads (Dasar)</b></div>
           </div>
           <div class="cube-shadow" aria-hidden="true"></div>
           <p class="cube-hint">Seret kubusnya untuk memutar</p>
         </div>
         <div class="skill-list">
-          <div class="skill-item reveal"><span class="no">01</span><div><b>Artikel SEO</b><p>Artikel pemasaran UMKM dan jualan online yang ditulis untuk dibaca manusia dan ditemukan Google.</p></div></div>
-          <div class="skill-item reveal"><span class="no">02</span><div><b>Copywriting Promosi</b><p>Pesan promosi dan caption persuasif untuk WhatsApp Business dan media sosial.</p></div></div>
-          <div class="skill-item reveal"><span class="no">03</span><div><b>Landing Page</b><p>Halaman layanan dan contoh desain website bisnis lokal yang fokus mengantar pengunjung ke WhatsApp.</p></div></div>
-          <div class="skill-item reveal"><span class="no">04</span><div><b>HTML / CSS / JavaScript</b><p>Membangun website responsif dari nol dan menayangkannya lewat GitHub Pages.</p></div></div>
-          <div class="skill-item reveal"><span class="no">05</span><div><b>Google Search Console</b><p>Memeriksa performa artikel: klik, tayangan, CTR, dan posisi rata-rata di hasil pencarian.</p></div></div>
-          <div class="skill-item reveal"><span class="no">06</span><div><b>Google Sheets</b><p>Mencatat dan merapikan data artikel secara tertib untuk pelaporan rutin.</p></div></div>
-          <div class="skill-item reveal"><span class="no">07</span><div><b>Google Ads (Dasar)</b><p>Menyelesaikan Guided Project "Google Ads for Beginners" di Coursera (22 Desember 2026); praktik membuat kampanye Penelusuran di lab. <a href="https://coursera.org/verify/D7YW97RZF9CF" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">Lihat sertifikat</a></p></div></div>
+          <p class="skill-hint">Klik skill utamanya untuk melihat isi di dalamnya.</p>
+          <div class="skill-groups">
+            <div class="skill-group open">
+              <button type="button" class="skill-item skill-main" aria-expanded="true"><span class="no">01</span><div><b>Konten &amp; Pemasaran Digital</b><p>Artikel, promosi, dan pengukuran performa di Google.</p></div><span class="chev" aria-hidden="true">▾</span></button>
+              <div class="skill-subs">
+                <div class="skill-rainbow" aria-hidden="true"></div>
+                <div class="sub-item" style="--c:#ff5f6d;--d:.05s"><div><b>Artikel SEO</b><p>Artikel pemasaran UMKM dan jualan online yang ditulis untuk dibaca manusia dan ditemukan Google.</p></div></div>
+                <div class="sub-item" style="--c:#ffb347;--d:.13s"><div><b>Copywriting Promosi</b><p>Pesan promosi dan caption persuasif untuk WhatsApp Business dan media sosial.</p></div></div>
+                <div class="sub-item" style="--c:#f9e04b;--d:.21s"><div><b>Google Search Console</b><p>Memeriksa performa artikel: klik, tayangan, CTR, dan posisi rata-rata di hasil pencarian.</p></div></div>
+                <div class="sub-item" style="--c:#4ade80;--d:.29s"><div><b>Google Ads (Dasar)</b><p>Menyelesaikan Guided Project "Google Ads for Beginners" di Coursera (22 Desember 2026); praktik membuat kampanye Penelusuran di lab. <a href="https://coursera.org/verify/D7YW97RZF9CF" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">Lihat sertifikat</a></p></div></div>
+              </div>
+            </div>
+            <div class="skill-group">
+              <button type="button" class="skill-item skill-main" aria-expanded="false"><span class="no">02</span><div><b>Pengembangan Web</b><p>Membangun website dari tampilan sampai database.</p></div><span class="chev" aria-hidden="true">▾</span></button>
+              <div class="skill-subs">
+                <div class="skill-rainbow" aria-hidden="true"></div>
+                <div class="sub-item" style="--c:#22d3ee;--d:.05s"><div><b>HTML / CSS / JavaScript</b><p>Membangun website responsif dari nol dan menayangkannya lewat GitHub Pages.</p></div></div>
+                <div class="sub-item" style="--c:#818cf8;--d:.13s"><div><b>Landing Page</b><p>Halaman layanan dan contoh desain website bisnis lokal yang fokus mengantar pengunjung ke WhatsApp.</p></div></div>
+                <div class="sub-item" style="--c:#c084fc;--d:.21s"><div><b>PHP &amp; Laravel</b><p>Pernah memakai PHP dan framework Laravel saat belajar pemrograman web di sekolah.</p></div></div>
+                <div class="sub-item" style="--c:#ff5f6d;--d:.29s"><div><b>MySQL</b><p>Pernah memakai database MySQL untuk menyimpan dan mengelola data aplikasi web saat di sekolah.</p></div></div>
+              </div>
+            </div>
+            <div class="skill-group">
+              <button type="button" class="skill-item skill-main" aria-expanded="false"><span class="no">03</span><div><b>Data &amp; Administrasi</b><p>Mencatat dan merapikan data secara tertib.</p></div><span class="chev" aria-hidden="true">▾</span></button>
+              <div class="skill-subs">
+                <div class="skill-rainbow" aria-hidden="true"></div>
+                <div class="sub-item" style="--c:#ffb347;--d:.05s"><div><b>Google Sheets</b><p>Mencatat dan merapikan data artikel secara tertib untuk pelaporan rutin.</p></div></div>
+                <div class="sub-item" style="--c:#4ade80;--d:.13s"><div><b>Pencatatan Data Artikel</b><p>Mengelola catatan ratusan artikel beserta status indeks dan posisinya di Google.</p></div></div>
+              </div>
+            </div>
+          </div>
+          <noscript><style>.skill-subs{max-height:none}.sub-item{opacity:1;transform:none}</style></noscript>
         </div>
       </div>
     </div>
@@ -1369,6 +1415,19 @@ if (finePointer && !reduced){
     });
   });
 }
+
+/* ---------- skill utama terhubung: klik membuka isi (efek pelangi) ---------- */
+document.querySelectorAll(".skill-main").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var group=btn.closest(".skill-group");
+    var wasOpen=group.classList.contains("open");
+    document.querySelectorAll(".skill-group.open").forEach(function(g){
+      g.classList.remove("open");
+      var b=g.querySelector(".skill-main"); if(b) b.setAttribute("aria-expanded","false");
+    });
+    if(!wasOpen){ group.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+  });
+});
 
 /* ---------- kubus skill: drag untuk memutar + putaran otomatis ---------- */
 var cube = document.getElementById("skillCube");
